@@ -1,0 +1,18 @@
+# Fichier docker-compose pour orchestrer les microservices
+# Ce fichier permet de lancer les services book-service et pricing-service
+version: '3.8'
+services:
+  book-service:
+    build: ./book-service
+    ports:
+      - "8081:8081"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+    depends_on:
+      - pricing-service
+  pricing-service:
+    build: ./pricing-service
+    ports:
+      - "8082:8082"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker

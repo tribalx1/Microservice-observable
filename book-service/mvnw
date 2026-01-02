@@ -1,0 +1,4 @@
+#!/bin/sh
+# Script Maven Wrapper pour Unix
+# Permet d'exécuter Maven sans installation préalable
+# ...existing code...

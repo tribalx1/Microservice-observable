@@ -1,0 +1,22 @@
+package com.example.bookservice.web;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.web.bind.annotation.*;
+
+/**
+ * Contrôleur utilitaire pour exposer des informations d'instance.
+ */
+@RestController
+public class InstanceController {
+    @Value("${server.port}")
+    private int port;
+
+    /**
+     * Endpoint de debug pour identifier l'instance et le port interne.
+     */
+    @GetMapping("/api/debug/instance")
+    public String instance() {
+        String host = System.getenv().getOrDefault("HOSTNAME", "local");
+        return "instance=" + host + " internalPort=" + port;
+    }
+}
